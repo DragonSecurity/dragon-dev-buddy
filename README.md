@@ -152,6 +152,34 @@ and `buddy_status`, `buddy_skills`, `buddy_rename` for looking after the
 companion itself. If the server is absent every skill still works; it just skips
 the advice and the reporting.
 
+### The brain UI
+
+The buddy is also a second brain: memories the skills write down, the related
+repos each project declares, and the history of work it has observed. `buddy
+serve`, from the same package as the server, browses it in a browser on
+`http://127.0.0.1:8787/` — read-only and loopback only. Run it with
+`npx -p 'github:DragonSecurity/buddy-mcp#semver:^2' buddy serve`, or install the
+package globally and run `buddy serve`.
+
+**Search** — memories and past work together, with each memory's history and
+backlinks:
+
+![Search: memories matching "tenant", one open with its backlinks, and the past work that mentions it](https://raw.githubusercontent.com/DragonSecurity/buddy-mcp/main/docs/brain-ui/search.png)
+
+**Graph** — a project with its memories below it and its related repos beside
+them; approved links are solid, pending ones dashed:
+
+![Graph: a project with You above it, its memories and two approved consumer repos below, and a distinct project to the side](https://raw.githubusercontent.com/DragonSecurity/buddy-mcp/main/docs/brain-ui/graph.png)
+
+**Timeline** — every observation, by day and by repo:
+
+![Timeline: observations grouped by day, each tagged with its repo](https://raw.githubusercontent.com/DragonSecurity/buddy-mcp/main/docs/brain-ui/timeline.png)
+
+The screenshots are of a demo brain with invented repos and history. The
+[buddy-mcp README](https://github.com/DragonSecurity/buddy-mcp#second-brain)
+has the rest: how memories are scoped, what recall searches, and how the UI is
+locked down.
+
 ### Hooks
 
 Installing this plugin registers two hooks from `hooks/hooks.json`; there is
