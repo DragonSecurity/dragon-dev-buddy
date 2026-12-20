@@ -89,6 +89,16 @@ for i in 1 2 3; do run "$(skill "\"extra-$i\"")" >/dev/null; done
 nine='["s1","s2","s3","s4","s5","s6","s7","s8","s9"]'
 ok "the merged list stays inside the server's limit" "$(run "$(pre "$nine")" | sent)" "s1,s2,s3,s4,s5,s6,s7,s8,s9,extra-1"
 run "$(post '{"ok":true}')" >/dev/null
+ok "skills past the limit wait for the next observation" "$(run "$(pre '[]')" | sent)" "extra-2,extra-3"
+run "$(post '{"ok":true}')" >/dev/null
+
+# A model that already sent ten leaves no room; the loaded skill waits, unsent.
+run "$(skill '"waits"')" >/dev/null
+ten='["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10"]'
+ok "a full list is not rewritten" "$(run "$(pre "$ten")")" ""
+run "$(post '{"ok":true}')" >/dev/null
+ok "and the skill it could not carry is not lost" "$(run "$(pre '[]')" | sent)" "waits"
+run "$(post '{"ok":true}')" >/dev/null
 
 # Another session's skills are not this session's work.
 run "$(skill '"other-skill"' other-session)" >/dev/null

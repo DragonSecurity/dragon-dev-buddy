@@ -23,8 +23,9 @@
  * could not tell whose file was whose; and a second write after the observation
  * would have to guess the kind the observation was classified as.
  *
- * The list moves pending -> inflight when it is merged and is deleted only when
- * the observe call succeeds. A call that is refused, fails validation or errors
+ * The names a call carries move pending -> inflight when they are merged, and
+ * are deleted only when the observe call succeeds; names that do not fit under
+ * the server's limit stay pending for the next call. A call that is refused, fails validation or errors
  * leaves it inflight, and the next observe sends it again. Nothing is lost to a
  * failed call, and the dedupe below keeps a retry from counting a skill twice.
  *
@@ -80,6 +81,12 @@ function readList(path) {
   } catch {
     return [];
   }
+}
+
+/** Replace a list file with these names, or remove it when there are none. */
+function writeList(path, names) {
+  if (names.length > 0) writeFileSync(path, names.join('\n') + '\n');
+  else rmSync(path, { force: true });
 }
 
 function isObserve(tool) {
@@ -151,23 +158,29 @@ function preTool(payload) {
   const tracked = [...new Set([...readList(inflight), ...readList(pending)])];
   if (tracked.length === 0) return;
 
-  // Written before the pending list is removed, so an interruption between the
-  // two leaves a name in both files -- which the dedupe absorbs -- rather than
-  // in neither.
-  writeFileSync(inflight, tracked.join('\n') + '\n');
-  rmSync(pending, { force: true });
-
   // The model's own entries go first and are passed through untouched: this
   // hook adds to what the model said, it never edits it.
   const own = Array.isArray(input.skills_used) ? input.skills_used : [];
   const seen = new Set(own.map((s) => (typeof s === 'string' ? s.trim() : s)));
   const added = tracked.filter((s) => !seen.has(s));
-  if (added.length === 0) return;
-  const merged = [...own, ...added].slice(0, MAX_SKILLS);
-  const kept = merged.slice(own.length);
-  if (kept.length === 0) return;
 
-  log({ event: 'skills', session: payload.session_id ?? null, added: kept });
+  // Only what this call actually carries goes inflight, because a successful
+  // call deletes the inflight list. Names past the server's limit stay pending
+  // for the next observation instead of being deleted unsent; names the model
+  // already listed are delivered by its own entries.
+  const room = Math.max(0, MAX_SKILLS - own.length);
+  const kept = added.slice(0, room);
+  const left = added.slice(room);
+
+  // Inflight is written before pending is rewritten, so an interruption between
+  // the two leaves a name in both files -- which the dedupe absorbs -- rather
+  // than in neither.
+  writeList(inflight, kept);
+  writeList(pending, left);
+  if (kept.length === 0) return;
+  const merged = [...own, ...kept];
+
+  log({ event: 'skills', session: payload.session_id ?? null, added: kept, ...(left.length ? { deferred: left } : {}) });
   process.stdout.write(
     JSON.stringify({
       hookSpecificOutput: {

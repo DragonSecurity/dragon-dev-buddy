@@ -706,7 +706,10 @@ func TestNoPersonalPaths(t *testing.T) {
 		}
 		if d.IsDir() {
 			// dist holds built bundles, which are zips of what is checked here.
-			if d.Name() == ".git" || d.Name() == "dist" {
+			// evals/results is gitignored output of `claude plugin eval`, which
+			// records the absolute paths of the run it describes.
+			rel, _ := filepath.Rel(root, path)
+			if d.Name() == ".git" || d.Name() == "dist" || filepath.ToSlash(rel) == "evals/results" {
 				return filepath.SkipDir
 			}
 			return nil
