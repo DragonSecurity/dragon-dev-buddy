@@ -4,6 +4,35 @@ Notable changes to the pack. Versions track `.claude-plugin/plugin.json`.
 
 ## Unreleased
 
+## 1.6.0 — 2026-12-20
+
+### Added
+
+- **`ci-pipeline-audit`, a skill for the pipeline itself.** GitHub Actions
+  checks were spread across three skills as a handful of checklist rows —
+  tag-vs-SHA pinning and `pull_request_target` in `secrets-and-config-audit`, a
+  line each in `dependency-audit` and `hardening-playbook` — and nothing fired
+  on "audit our github actions". The new skill maps every workflow's trigger to
+  what it can reach and ranks findings by that pairing, not by pattern: a
+  tag-pinned action in a job with no secrets is hygiene, the same action in a
+  release job is a supply-chain path. It covers expression injection,
+  environment-file injection, artifact and cache poisoning, token scope,
+  persisted credentials, `secrets: inherit`, self-hosted runners, OIDC subjects
+  and bot-identity checks; pinning resolved from the upstream with the
+  annotated-tag and impostor-commit traps, transitive pins, and the update bot
+  in the same change; and the repository settings read from the API rather
+  than inferred from YAML. Language dependency pinning stays with
+  `dependency-audit`.
+
+  Several checks came from reading Cloudflare's `security-audit-skill` (MIT)
+  against this one: AI agent steps that read a stranger's text with tools in
+  reach, installs that skip the lockfile, a release that ships something other
+  than what was tested, references to renamed names, checksums fetched from
+  the same place as the download, and a **needs owner check** verdict — no
+  severity — for controls the repository cannot show, rather than a guess at
+  the platform default. Its rule that a missing best practice no untrusted
+  actor can reach is hardening, not a vulnerability, is stated outright here.
+
 ## 1.5.0 — 2026-08-18
 
 ### Added
