@@ -24,6 +24,15 @@ Notable changes to the pack. Versions track `.claude-plugin/plugin.json`.
   than inferred from YAML. Language dependency pinning stays with
   `dependency-audit`.
 
+  Several checks came from reading Cloudflare's `security-audit-skill` (MIT)
+  against this one: AI agent steps that read a stranger's text with tools in
+  reach, installs that skip the lockfile, a release that ships something other
+  than what was tested, references to renamed names, checksums fetched from
+  the same place as the download, and a **needs owner check** verdict — no
+  severity — for controls the repository cannot show, rather than a guess at
+  the platform default. Its rule that a missing best practice no untrusted
+  actor can reach is hardening, not a vulnerability, is stated outright here.
+
 ## 1.5.0 — 2026-08-18
 
 ### Added

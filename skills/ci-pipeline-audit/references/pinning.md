@@ -60,7 +60,7 @@ You cannot fix a third party's transitive pins from your repository. Report them
 ## Images and downloaded tools
 
 - `docker://image:tag`, `container: image:tag` and `services: … image: tag` all pin by digest: `image@sha256:<digest>`. Use the multi-arch index digest, from `docker buildx imagetools inspect image:tag` or `crane digest image:tag`.
-- `curl -sSfL https://… | sh` runs whatever the URL serves today. Download a fixed version, check it against the published checksum, then run it.
+- `curl -sSfL https://… | sh` runs whatever the URL serves today. Download a fixed version and check it against a checksum that does **not** come from the same place: one committed in the repository beside the pinned version, or a signature verified against a key or signer identity you pinned. A `.sha256` fetched from the same release page in the same step proves only that the download finished — whoever can replace the binary can replace its checksum.
 - Setup actions (`setup-node`, `setup-go`, `setup-python`) with `version: latest` or `lts/*` are a moving toolchain. A version file in the repository (`.nvmrc`, `go.mod`, `.python-version`) is a pin the update bot can move.
 
 ## Keeping pins current

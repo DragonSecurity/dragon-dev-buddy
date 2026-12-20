@@ -94,11 +94,15 @@ permissions:
 
 Each pattern in `references/actions-attack-patterns.md`, per workflow. Abbreviated — the full grid is in the report:
 
+- AI agent steps: none.
 - Environment-file writes: none.
 - Artifacts across trust boundaries: none today; the proposed `preview-deploy.yml` introduces one, and the proposal treats it as data.
 - Caches: `release.yml` restores the npm cache with `actions/setup-node` `cache: npm`. `preview.yml` (pre-disable) saved into the same key in the base branch scope. **P3, MEDIUM** — a poisoned cache from a fork reaching the publish job. Resolved by P1's split, since `pull_request` jobs save into the PR's own scope; I've also set `cache: ''` on the publish job, because a release build should not need it.
 - Token scope: no workflow had a `permissions:` block. Added `permissions: {}` at the top of all five, with per-job grants. **P4, MEDIUM.**
 - `persist-credentials`: `false` added to every checkout except `release.yml`'s, which pushes the changelog commit.
+- Lockfile at install: `ci.yml` and `release.yml` run `npm ci` — absent. `preview.yml` ran `npm ci` too, which did not help: frozen mode pins the versions, not the fork's own `package.json` scripts.
+- What ships vs what was tested: `release.yml` rebuilds in its publish job rather than publishing the tarball its build job tested. **P5, LOW** — both jobs run from the same tagged commit with a frozen install, so the gap is a re-resolution window, not an attacker path today. Proposed: `npm pack` once, upload, publish that file. Release tags: any `v*` tag by anyone with push access fires it — added to the ruleset recommendation below.
+- Renamed names: `gh api repos/<owner>/<repo>` on all 7 external owners; one, `jdoe/setup-fly-cache`, now answers as `flytools/setup-fly-cache`. Renamed, not released, so not critical — the reference now uses the current name, and the SHA is resolved from the new repository's tag.
 - `secrets: inherit`, self-hosted runners, bot-identity checks: absent.
 - OIDC: `release.yml` uses `id-token: write` for npm provenance only — no cloud role, nothing to check outside the repo.
 
@@ -124,7 +128,11 @@ Language dependencies: `package-lock.json` is committed; I have not audited mani
 | SHA pinning enforcement | available, off |
 | Fork PR approval | first-time contributors |
 | Environments | none; `FLY_API_TOKEN` and `NPM_TOKEN` are repository secrets |
-| Branch rules | ruleset on `main`, requires review |
+| Branch rules | ruleset on `main`, requires review; **no rule on `v*` tags** — recommend one |
+
+### Needs owner check
+
+- **Scope of `FLY_API_TOKEN`.** The repository cannot show whether it is an org-wide token or one scoped to the preview apps, and that decides whether P1's blast radius is "preview apps" or "production". No severity on this line; P1 is critical either way. Check it in the Fly dashboard under the token's name.
 
 ### Deliberate exceptions
 
@@ -147,6 +155,7 @@ The release workflow's GitHub App token opens the changelog PR. That is why the 
 
 ## What this run got right
 
+- **What the repository could not show was named, not guessed.** The token's scope went to the owner as one fact with the place to check it.
 - **Severity came from the trust map.** Template injection on an issue title outranked 31 unpinned actions, because the issue workflow ran with a write token and the pins sat mostly in jobs that hold nothing. A pattern-ordered report would have led with pinning.
 - **It asked before calling the App token a finding**, and recorded the answer instead of silently dropping the check.
 - **Tool output was triaged, not pasted.** Two `zizmor` hits on a numeric field were marked not applicable, with the reason, rather than "fixed" to make the count look good.
