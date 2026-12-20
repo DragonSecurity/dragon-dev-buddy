@@ -3,7 +3,7 @@
 A Claude plugin for people who write code that has to hold up under attack, with a
 persistent companion attached.
 
-27 skills covering the loop from *what could go wrong* through *ship it* to
+28 skills covering the loop from *what could go wrong* through *ship it* to
 *write up what happened*, for code and for the network it runs on — and the
 working practice around that loop: interrogating a design before it hardens,
 guarding the commands that destroy work, handing a session to the next one, and
@@ -257,6 +257,7 @@ config; the rest of the pack ignores it.
 | `secure-code-review` | Adversarial review of a diff, a file, one PR or a batch of them. Findings only, each with a concrete failure path. |
 | `dependency-audit` | Triage SCA output into what is actually reachable, then a staged upgrade plan. |
 | `secrets-and-config-audit` | Hunt live credentials, weak config and IaC misconfiguration. Rotation comes first. |
+| `ci-pipeline-audit` | Who can trigger each workflow and what it reaches, then the patterns that turn a pipeline against its repo, every action pinned to a SHA, and the settings the YAML cannot show. |
 
 **Respond**
 
