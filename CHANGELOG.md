@@ -4,6 +4,20 @@ Notable changes to the pack. Versions track `.claude-plugin/plugin.json`.
 
 ## Unreleased
 
+## 1.7.1 — 2026-12-21
+
+### Added
+
+- **`/dragon-dev-buddy:serve` starts the brain UI.** The pack's first slash
+  command that is not a skill: it starts `buddy serve` from the same package
+  range as the MCP server, in the background, checks it answers, and prints the
+  URL — reusing a UI that is already up rather than starting a second one. It
+  takes an optional port. It is a command rather than a skill because it is a
+  single action you ask for by name, and a skill's description would be loaded
+  on every turn to trigger something nobody needs triggered for them.
+  `commands/` is added to the bundle and to the shipped paths CI holds to a
+  version bump.
+
 ## 1.7.0 — 2026-12-20
 
 ### Added

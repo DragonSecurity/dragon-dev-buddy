@@ -157,9 +157,10 @@ the advice and the reporting.
 The buddy is also a second brain: memories the skills write down, the related
 repos each project declares, and the history of work it has observed. `buddy
 serve`, from the same package as the server, browses it in a browser on
-`http://127.0.0.1:8787/` — read-only and loopback only. Run it with
-`npx -p 'github:DragonSecurity/buddy-mcp#semver:^2' buddy serve`, or install the
-package globally and run `buddy serve`.
+`http://127.0.0.1:8787/` — read-only and loopback only. Inside a session,
+`/dragon-dev-buddy:serve` starts it in the background and prints the URL; from a
+terminal, run `npx -p 'github:DragonSecurity/buddy-mcp#semver:^2' buddy serve`,
+or install the package globally and run `buddy serve`.
 
 **Search** — memories and past work together, with each memory's history and
 backlinks:

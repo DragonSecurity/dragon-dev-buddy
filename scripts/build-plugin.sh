@@ -2,8 +2,8 @@
 # Bundle the pack into dist/dragon-dev-buddy-<version>.plugin, the zip Claude
 # accepts as an uploaded plugin.
 #
-# Only what a plugin loader needs goes in: the manifest, the skills, the hooks,
-# the MCP server declaration, the config template and the docs. The Go
+# Only what a plugin loader needs goes in: the manifest, the skills, the commands,
+# the hooks, the MCP server declaration, the config template and the docs. The Go
 # validator, CI config and git metadata stay out — they are how the pack is
 # maintained, not part of what it does.
 #
@@ -53,6 +53,7 @@ rm -f "$out"
 zip -r -q "$out" \
 	.claude-plugin \
 	skills \
+	commands \
 	hooks \
 	.mcp.json \
 	scripts/pre-commit-memory-guard.sh \
