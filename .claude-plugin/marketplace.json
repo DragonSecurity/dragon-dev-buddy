@@ -11,8 +11,8 @@
       "name": "dragon-dev-buddy",
       "source": {
         "source": "archive",
-        "url": "https://github.com/DragonSecurity/dragon-dev-buddy/releases/download/v1.7.0/dragon-dev-buddy-1.7.0.plugin",
-        "sha256": "8842e348f10c1dd1e355f49d93f30dd41586c402263cea4f12601d6f3bfe58a4"
+        "url": "https://github.com/DragonSecurity/dragon-dev-buddy/releases/download/v1.7.1/dragon-dev-buddy-1.7.1.plugin",
+        "sha256": "77b4616cee72466bca20c4f8e967962ff496cec29c9dadc603e71b683dbdc97f"
       },
       "description": "Ship code that survives contact with an attacker: threat modeling, secure build and review, dependency and secret audits, vulnerability triage, hardening, incident response and reporting. Every skill reports to your buddy MCP companion, which levels up as you work and learns which skill fits which task.",
       "author": {
