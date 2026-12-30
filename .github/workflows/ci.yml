@@ -21,7 +21,7 @@ jobs:
       # Actions are pinned to a commit SHA rather than a tag. A tag is mutable;
       # this repo's own secrets-and-config-audit would flag anything less.
       # Renovate keeps the pins current.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # The release-metadata step below compares this branch against the
           # branch it targets, which needs the base branch to be present
@@ -143,7 +143,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: validate
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # The bundle's filename carries the version, so a literal path here would
       # go stale on every release. The script prints the path it wrote on stdout
@@ -160,7 +160,7 @@ jobs:
           artifact="$(./scripts/build-plugin.sh)"
           echo "artifact=$artifact" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dragon-dev-buddy-plugin
           path: ${{ steps.build.outputs.artifact }}

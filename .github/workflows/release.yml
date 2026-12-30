@@ -17,7 +17,7 @@ jobs:
       # Actions are pinned to a commit SHA rather than a tag. A tag is mutable;
       # this repo's own secrets-and-config-audit would flag anything less.
       # Renovate keeps the pins current.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
@@ -53,7 +53,7 @@ jobs:
     outputs:
       sha256: ${{ steps.digest.outputs.sha256 }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # The tag is what a marketplace resolves and the manifest is what an
       # installed copy reports, so the two disagreeing means the marketplace
@@ -181,7 +181,7 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # main, not the tag. The tag's tree is the thing that was released;
           # the branch is the thing that advertises it.
